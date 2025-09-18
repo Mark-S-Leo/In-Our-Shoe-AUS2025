@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Prevent search engines from indexing environment variable files
+Disallow: /.env
+Disallow: /.env.*
+
+Sitemap: https://inourshoes.org/sitemap.xml

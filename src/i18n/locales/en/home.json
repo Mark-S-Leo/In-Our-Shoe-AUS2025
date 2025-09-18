@@ -1,0 +1,68 @@
+{
+  "hero": {
+    "title": "Walking in Their Shoes",
+    "subtitle": "An accessibility-first awareness project highlighting the experiences and challenges of people with disabilities in Thailand",
+    "ctaPrimary": "Explore Stories",
+    "ctaSecondary": "Play Demo",
+    "grantBadge": "🏆 Winner - AUS 2025 Summer Program (NUSC Grant)"
+  },
+  "about": {
+    "title": "About InOurShoes",
+    "description": "InOurShoes is a groundbreaking project that uses interactive storytelling and gaming to raise awareness about the experiences of people with disabilities in Thailand. Through personal stories, educational content, and accessible design, we aim to foster empathy and understanding.",
+    "mission": "Our Mission",
+    "missionText": "To create a more inclusive society by sharing authentic stories and experiences of people with disabilities, promoting awareness, understanding, and positive change.",
+    "impact": "Our Impact",
+    "impactStats": [
+      {
+        "number": "100+",
+        "label": "Stories Collected"
+      },
+      {
+        "number": "50K+",
+        "label": "People Reached"
+      },
+      {
+        "number": "25",
+        "label": "Workshops Conducted"
+      },
+      {
+        "number": "15",
+        "label": "Partner Organizations"
+      }
+    ]
+  },
+  "features": {
+    "title": "Why InOurShoes Matters",
+    "items": [
+      {
+        "title": "Authentic Stories",
+        "description": "Real experiences from people with disabilities across Thailand, told in their own words.",
+        "icon": "heart"
+      },
+      {
+        "title": "Accessible Design",
+        "description": "Built with accessibility in mind from the ground up, ensuring everyone can participate.",
+        "icon": "universal-access"
+      },
+      {
+        "title": "Interactive Learning",
+        "description": "Engaging game demos and interactive content to foster empathy and understanding.",
+        "icon": "puzzle"
+      },
+      {
+        "title": "Community Impact",
+        "description": "Creating real change through awareness, education, and advocacy initiatives.",
+        "icon": "community"
+      }
+    ]
+  },
+  "callToAction": {
+    "title": "Get Involved",
+    "description": "Join us in creating a more inclusive Thailand. Every story matters, every voice counts.",
+    "buttons": {
+      "shareStory": "Share Your Story",
+      "volunteer": "Volunteer With Us",
+      "donate": "Support Our Mission"
+    }
+  }
+}

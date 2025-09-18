@@ -1,0 +1,36 @@
+{
+  "main": {
+    "home": "หน้าแรก",
+    "about": "เกี่ยวกับเรา",
+    "stories": "เรื่องราว",
+    "team": "ทีมงาน",
+    "events": "กิจกรรม",
+    "demo": "เดโม",
+    "contribute": "มีส่วนร่วม",
+    "contact": "ติดต่อ"
+  },
+  "accessibility": {
+    "skipToContent": "ข้ามไปยังเนื้อหา",
+    "skipToNav": "ข้ามไปยังการนำทาง",
+    "menu": "เมนู",
+    "openMenu": "เปิดเมนู",
+    "closeMenu": "ปิดเมนู",
+    "languageToggle": "เปลี่ยนภาษา",
+    "switchToThai": "เปลี่ยนเป็นภาษาไทย",
+    "switchToEnglish": "เปลี่ยนเป็นภาษาอังกฤษ"
+  },
+  "footer": {
+    "quickLinks": "ลิงก์ด่วน",
+    "resources": "ทรัพยากร",
+    "connect": "ติดต่อเรา",
+    "legal": "กฎหมาย",
+    "madeWith": "สร้างด้วยความใส่ใจ",
+    "copyright": "© {{year}} InOurShoes. สงวนลิขสิทธิ์",
+    "privacyPolicy": "นโยบายความเป็นส่วนตัว",
+    "accessibilityStatement": "แถลงการณ์การเข้าถึง"
+  },
+  "breadcrumbs": {
+    "home": "หน้าแรก",
+    "current": "หน้าปัจจุบัน"
+  }
+}

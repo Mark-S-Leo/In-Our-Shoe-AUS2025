@@ -1,0 +1,47 @@
+{
+  "main": {
+    "home": "Home",
+    "about": "About",
+    "stories": "Stories",
+    "team": "Our Team",
+    "events": "Events & Achievements",
+    "demo": "Game Demo",
+    "contribute": "Contribute",
+    "contact": "Contact"
+  },
+  "footer": {
+    "quickLinks": "Quick Links",
+    "resources": "Resources",
+    "connect": "Connect With Us",
+    "legal": "Legal",
+    "privacyPolicy": "Privacy Policy",
+    "termsOfService": "Terms of Service",
+    "accessibilityStatement": "Accessibility Statement",
+    "copyright": "© {{year}} InOurShoes Project. All rights reserved.",
+    "madeWith": "Made with ❤️ for accessibility"
+  },
+  "mobile": {
+    "openMenu": "Open main menu",
+    "closeMenu": "Close main menu"
+  },
+  "language": {
+    "switch": "Switch Language",
+    "english": "English",
+    "thai": "ไทย",
+    "currentLanguage": "Current language: {{language}}",
+    "switchTo": "Switch to {{language}}"
+  },
+  "accessibility": {
+    "skipToContent": "Skip to main content",
+    "skipToNavigation": "Skip to navigation",
+    "mainNavigation": "Main navigation",
+    "breadcrumb": "Breadcrumb",
+    "searchForm": "Search form",
+    "socialLinks": "Social media links",
+    "footerNavigation": "Footer navigation"
+  },
+  "breadcrumb": {
+    "home": "Home",
+    "separator": "/"
+  }
+}

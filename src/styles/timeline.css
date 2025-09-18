@@ -1,0 +1,26 @@
+/* Tighten react-vertical-timeline spacing and shrink icons */
+.rvt .vertical-timeline-element--work .vertical-timeline-element-icon,
+.rvt .vertical-timeline-element--education .vertical-timeline-element-icon,
+.vertical-timeline-element-icon {
+  width: 22px !important;
+  height: 22px !important;
+  margin-left: -11px !important; /* center 22px icon */
+}
+
+.vertical-timeline-element {
+  margin: 0 0 8px 0 !important; /* reduce vertical gap between items */
+}
+
+.vertical-timeline::before {
+  left: 22px !important; /* align vertical line with 22px icons */
+}
+
+/* Tighter content spacing */
+.tight-timeline-item .vertical-timeline-element-content {
+  padding: 8px 12px !important;
+}
+
+/* Slightly smaller date font */
+.vertical-timeline-element-date {
+  font-size: 0.8rem !important;
+}

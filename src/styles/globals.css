@@ -1,0 +1,434 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Section fade-in animation for scroll transitions */
+.animate-fadein-section {
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadein-section 0.8s cubic-bezier(0.4,0,0.2,1) forwards;
+}
+
+/* Global theme transition: keep background, color, border-color and shadow transitions consistent */
+/* Apply a consistent theme transition for background / color / border / shadow.
+   Use a targeted rule and !important so it wins over utility classes that set
+   different durations. Exclude pre/code elements from this rule to avoid
+   affecting content rendering. */
+*:not(pre):not(code):not([data-no-theme-transition]), *::before, *::after {
+  transition: background-color var(--theme-transition-duration) var(--theme-transition-easing),
+              color var(--theme-transition-duration) var(--theme-transition-easing),
+              border-color var(--theme-transition-duration) var(--theme-transition-easing),
+              box-shadow var(--theme-transition-duration) var(--theme-transition-easing) !important;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *:not(pre):not(code):not([data-no-theme-transition]), *::before, *::after {
+    transition: none !important;
+  }
+}
+@keyframes fadein-section {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Custom CSS variables for design tokens */
+
+:root {
+  /* Light mode colors */
+  --color-reddish: #b0003a;
+  --color-pinkish: #e68ba8;
+  --color-greenish: #7a9b3f;
+  --color-blueish: #3f63b8;
+  --color-yellowish: #c49a5a;
+
+  --color-bg: #fff;
+  --color-bg-alt: #f5f5f5;
+  --color-bg-alt1: #232326;
+  --color-bg-alt2: #f0f0f0;
+  --color-text-primary: #222;
+  --color-text-primary1: #ffffff;
+  --color-text-secondary: #444;
+  --color-text-secondary1: #e0e0e0;
+  --color-text-inverse: #fff;
+
+  --color-primary: var(--color-blueish);
+  --color-accent: var(--color-reddish);
+  --color-success: var(--color-greenish);
+  --color-warning: var(--color-yellowish);
+  --color-error: var(--color-reddish);
+
+  /* Decorative circles used in HeroSection */
+  --circle-color: rgba(253, 224, 71, 0.3); /* yellowish (#fde047 with 0.3 alpha) */
+  /* Primary decorative circle (top-left): cyan in light mode */
+  --circle-color-1: rgba(59, 130, 246, 0.22); /* cyan/light-blue (tailwind sky-500 approximated) */
+
+  --focus-ring: var(--color-primary);
+  --focus-ring-offset: #fff;
+  /* Theme transition timing used across components (dark/light mode) */
+  --theme-transition-duration: 250ms;
+  --theme-transition-easing: cubic-bezier(0.4, 0, 0.2, 1);
+  /* Footer colors - keep footer dark even in light mode for contrast and visual separation */
+  --color-footer-bg: #0f1724; /* dark navy */
+  --color-footer-text: #e6eef8; /* light text for footer */
+  --color-footer-surface: #0b1220;
+  /* Surface / card background used for elevated surfaces like cards and forms */
+  --color-card-bg: #ffffff;
+
+}
+
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --color-text-primary: #000000;
+    --color-text-secondary: #000000;
+    --focus-ring: #0000ff;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Base styles */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  
+  body {
+    @apply font-sans text-neutral-900 bg-white;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+  
+  /* Focus styles */
+  *:focus {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+  
+  /* Skip links */
+  .skip-link {
+    @apply absolute -top-10 left-2 bg-primary-600 text-white px-4 py-2 rounded;
+    @apply transform transition-all duration-300 z-50;
+    @apply focus:top-2;
+  }
+  
+  /* Typography hierarchy */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold text-neutral-900;
+    line-height: 1.2;
+  }
+  
+  h1 {
+    @apply text-4xl md:text-5xl;
+  }
+  
+  h2 {
+    @apply text-3xl md:text-4xl;
+  }
+  
+  h3 {
+    @apply text-2xl md:text-3xl;
+  }
+  
+  h4 {
+    @apply text-xl md:text-2xl;
+  }
+  
+  h5 {
+    @apply text-lg md:text-xl;
+  }
+  
+  h6 {
+    @apply text-base md:text-lg;
+  }
+  
+  p {
+    @apply text-base leading-relaxed text-neutral-700;
+  }
+  
+  /* Link styles */
+  a {
+    @apply text-primary-600  decoration-2 underline-offset-2;
+    @apply hover:text-primary-700 hover:decoration-primary-700;
+    @apply transition-colors duration-200;
+  }
+  
+  /* List styles */
+  ul, ol {
+    @apply space-y-2;
+  }
+  
+  li {
+    @apply text-neutral-700 leading-relaxed;
+  }
+}
+
+/* Component styles */
+@layer components {
+  /* Button variants */
+  .btn {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-lg;
+    @apply font-medium text-base transition-all duration-200;
+    @apply focus:outline-none focus:ring-2 focus:ring-offset-2;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+    min-height: 44px; /* Minimum touch target */
+  }
+  
+  .btn-primary {
+    @apply btn bg-primary-600 text-white border-2 border-primary-600;
+    @apply hover:bg-primary-700 hover:border-primary-700;
+    @apply focus:ring-primary-600;
+  }
+  
+  .btn-secondary {
+    @apply btn bg-transparent text-primary-600 border-2 border-primary-600;
+    @apply hover:bg-primary-50 hover:text-primary-700;
+    @apply focus:ring-primary-600;
+  }
+  
+  .btn-ghost {
+    @apply btn bg-transparent text-neutral-700 border-2 border-transparent;
+    @apply hover:bg-neutral-100 hover:text-neutral-900;
+    @apply focus:ring-neutral-600;
+  }
+  
+  /* Form styles */
+  .form-group {
+    @apply space-y-2;
+  }
+  
+  .form-label {
+    @apply block text-sm font-medium text-neutral-900;
+  }
+  
+  .form-input {
+    @apply w-full px-4 py-3 border-2 border-neutral-300 rounded-lg;
+    @apply text-neutral-900 bg-white placeholder-neutral-500;
+    @apply focus:border-primary-600 focus:ring-1 focus:ring-primary-600;
+    @apply disabled:bg-neutral-100 disabled:cursor-not-allowed;
+    @apply transition-colors duration-200;
+    min-height: 44px; /* Minimum touch target */
+  }
+  
+  .form-input--error {
+    @apply border-error-500 focus:border-error-500 focus:ring-error-500;
+  }
+  
+  .form-textarea {
+    @apply form-input resize-vertical;
+    min-height: 120px;
+  }
+  
+  .form-error {
+    @apply text-sm text-error-600 font-medium;
+  }
+  
+  .form-help {
+    @apply text-sm text-neutral-600;
+  }
+  
+  .form-message {
+    @apply p-4 rounded-lg font-medium;
+  }
+  
+  .form-message--success {
+    @apply bg-success-50 text-success-600 border border-success-200;
+  }
+  
+  .form-message--error {
+    @apply bg-error-50 text-error-600 border border-error-200;
+  }
+  
+  /* Card styles */
+  .card {
+    @apply bg-white border border-neutral-200 rounded-xl p-6;
+    @apply shadow-sm hover:shadow-md transition-shadow duration-200;
+  }
+  
+  .card-interactive {
+    @apply card cursor-pointer;
+    @apply hover:border-primary-200 hover:shadow-lg;
+    @apply focus-within:border-primary-600 focus-within:ring-2 focus-within:ring-primary-600 focus-within:ring-offset-2;
+    @apply transform hover:-translate-y-1 transition-transform duration-200;
+  }
+  
+  /* Badge styles */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium;
+  }
+  
+  .badge-primary {
+    @apply badge bg-primary-100 text-primary-800;
+  }
+  
+  .badge-success {
+    @apply badge bg-success-100 text-success-800;
+  }
+  
+  .badge-warning {
+    @apply badge bg-warning-100 text-warning-800;
+  }
+  
+  .badge-neutral {
+    @apply badge bg-neutral-100 text-neutral-800;
+  }
+  
+  /* Screen reader only */
+  .sr-only {
+    @apply absolute w-px h-px p-0 -m-px overflow-hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  
+  /* Container styles */
+  .container-responsive {
+    @apply w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  /* Section spacing */
+  .section-padding {
+    @apply py-12 md:py-16 lg:py-24;
+  }
+  
+  /* High contrast support */
+  @media (prefers-contrast: high) {
+    .btn-primary {
+      @apply border-4;
+    }
+    
+    .btn-secondary {
+      @apply border-4;
+    }
+    
+    .form-input {
+      @apply border-4;
+    }
+  }
+}
+
+/* Utility classes */
+@layer utilities {
+  /* Focus management */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-600 focus:ring-offset-2;
+  }
+  
+  .focus-ring-inset {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-600 focus:ring-inset;
+  }
+  
+  /* Text utilities */
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+  
+  /* Accessibility utilities */
+  .reduced-motion {
+    @apply transition-none animate-none;
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .motion-safe {
+      @apply reduced-motion;
+    }
+  }
+
+  /*
+    Theme transition utility
+    Use this class to opt a component into the shared theme transition timing.
+    Elements that should NOT animate during theme changes can set the
+    attribute `data-no-theme-transition` to opt-out.
+  */
+  .theme-transition {
+    transition-property: background-color, color, border-color, box-shadow;
+    transition-duration: var(--theme-transition-duration);
+    transition-timing-function: var(--theme-transition-easing);
+  }
+}
+
+/* Dark mode support */
+/* Prefer explicit [data-theme="dark"] on the document element to control theming.
+   Also fall back to prefers-color-scheme for users who haven't toggled a preference. */
+
+[data-theme="dark"] {
+  /* Core hues tuned for dark backgrounds */
+  --color-reddish: #ff5a7a;
+  --color-pinkish: #ff8aa0;
+  --color-greenish: #7a9b3f;
+  --color-blueish: #5b8bff;
+  --color-yellowish: #c49a5a;
+
+  /* Background / text */
+  --color-bg: #18181b;
+  --color-bg-alt: #232326;
+    --color-bg-alt2: #121213;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #e0e0e0;
+  --color-text-inverse: #18181b;
+
+  /* Semantics */
+  --color-primary: var(--color-blueish);
+  --color-accent: var(--color-reddish);
+  --color-success: var(--color-greenish);
+  --color-warning: var(--color-yellowish);
+  --color-error: var(--color-reddish);
+
+  /* Focus ring & offsets */
+  --focus-ring: #8fb7ff;
+  --focus-ring-offset: #18181b;
+  /* Footer should remain dark in dark mode too */
+  --color-footer-bg: #0b1220;
+  --color-footer-text: #e6eef8;
+  --color-footer-surface: #0b1220;
+  /* Decorative circles should be red in dark theme */
+  --circle-color: rgba(239, 68, 68, 0.3); /* red (#ef4444 with 0.3 alpha) */
+  /* Primary decorative circle (top-left) in dark: bolder blue */
+  --circle-color-1: rgba(59, 130, 246, 0.4); /* stronger blue for dark */
+  /* Slightly lighter card surface on dark background for elevation */
+  --color-card-bg: #1f2226;
+}
+
+/* If the user prefers dark color scheme but hasn't set a data-theme, apply dark variables on root */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --color-bg: #18181b;
+    --color-bg-alt: #232326;
+      --color-bg-alt2: #121213;
+    --color-text-primary: #ffffff;
+    --color-text-secondary: #e0e0e0;
+    --color-primary: #5b8bff;
+    --focus-ring: #8fb7ff;
+    /* system dark scheme fallback for decorative circles */
+    --circle-color: rgba(239, 68, 68, 0.3);
+    --circle-color-1: rgba(59, 130, 246, 0.4);
+  }
+}
